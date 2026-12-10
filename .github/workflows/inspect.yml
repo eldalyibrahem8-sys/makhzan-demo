@@ -1,0 +1,14 @@
+name: Inspect
+on:
+  push:
+    paths: ['.github/workflows/inspect.yml']
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          curl -fsSL https://heartfelt-tapioca-5854cd.netlify.app/index.html -o i.html
+          wc i.html
+          LC_ALL=C awk '{printf "%d ",length($0)}' i.html; echo
+          grep -n -i -o '.\{0,200\}netlify.\{0,300\}' i.html || true
+          tail -c 600 i.html
